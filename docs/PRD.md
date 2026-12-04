@@ -52,3 +52,9 @@ As a team lead I can filter the board by assignee.
 - Given tasks assigned to Lan and Minh, when I request `GET /api/tasks?assignee=Lan`, then only Lan's tasks are returned.
 - Given no task is assigned to "Zed", when I request `GET /api/tasks?assignee=Zed`, then the API returns 200 and an empty list.
 - Given I pick "Lan" in the assignee filter on the board, then only Lan's tasks are shown in every column; picking "All" shows every task again.
+
+## US-06 Search tasks by title (Feature 4, Lab 5)
+As a team member I can search tasks by title so I can quickly find a task on a busy board.
+- Given tasks "Write PRD" and "Fix login", when I request `GET /api/tasks?q=prd`, then only "Write PRD" is returned (case-insensitive).
+- Given no task title contains "xyz", when I request `GET /api/tasks?q=xyz`, then the API returns 200 and an empty list.
+- Given I type "PRD" in the "Search by title" box on the board, then only matching tasks are shown; clearing the box restores all tasks.

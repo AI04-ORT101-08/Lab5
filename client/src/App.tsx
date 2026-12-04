@@ -13,8 +13,10 @@ export default function App() {
   const [editingId, setEditingId] = useState<number | null>(null);
   const [error, setError] = useState("");
   const [filter, setFilter] = useState("All");
+  const [query, setQuery] = useState("");
   const people = [...new Set(tasks.map(t => t.assignee).filter((a): a is string => !!a))].sort();
-  const visible = filter === "All" ? tasks : tasks.filter(t => t.assignee === filter);
+  const qLower = query.trim().toLowerCase();
+  const visible = tasks.filter(t => (filter === "All" || t.assignee === filter) && (!qLower || t.title.toLowerCase().includes(qLower)));
 
   const refresh = () => api.list().then(setTasks).catch(e => setError(e.message));
   useEffect(() => { refresh(); }, []);
@@ -59,6 +61,7 @@ export default function App() {
         <button type="submit">{editingId === null ? "Add" : "Save"}</button>
         {editingId !== null && <button type="button" onClick={reset}>Cancel</button>}
       </form>
+      <label>Search by title{" "}<input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search tasks..." /></label>
       <label>Filter by assignee{" "}<select value={filter} onChange={e => setFilter(e.target.value)}><option>All</option>{people.map(p => <option key={p}>{p}</option>)}</select></label>
       {error && <p className="error" role="alert">{error}</p>}
       <div className="board">
@@ -78,6 +81,7 @@ export default function App() {
     </main>
   );
 }
+
 
 
 

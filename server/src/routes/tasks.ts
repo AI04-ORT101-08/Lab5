@@ -12,7 +12,16 @@ const bad = (res: Response, msg: string) => res.status(400).json({ error: msg })
 
 tasksRouter.get("/", async (req, res) => {
   const assignee = typeof req.query.assignee === "string" && req.query.assignee ? req.query.assignee : undefined;
-  res.json(await prisma.task.findMany({ where: assignee ? { assignee } : undefined, orderBy: { createdAt: "asc" } }));
+  const q = typeof req.query.q === "string" && req.query.q.trim() ? req.query.q.trim() : undefined;
+  res.json(
+    await prisma.task.findMany({
+      where: {
+        ...(assignee ? { assignee } : {}),
+        ...(q ? { title: { contains: q } } : {}),
+      },
+      orderBy: { createdAt: "asc" },
+    })
+  );
 });
 
 tasksRouter.get("/:id", async (req, res) => {

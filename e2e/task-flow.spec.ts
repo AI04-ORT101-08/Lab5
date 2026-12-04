@@ -4,7 +4,7 @@ test("create a task, move it to Doing, then delete it", async ({ page }) => {
   const title = `E2E task ${Date.now()}`;
   await page.goto("/");
 
-  await page.getByLabel("Title").fill(title);
+  await page.getByLabel("Title", { exact: true }).fill(title);
   await page.getByLabel("Assignee", { exact: true }).fill("Lan");
   await page.getByRole("button", { name: "Add" }).click();
 
@@ -20,4 +20,5 @@ test("create a task, move it to Doing, then delete it", async ({ page }) => {
   await doing.getByRole("article").filter({ hasText: title }).getByRole("button", { name: "Delete" }).click();
   await expect(page.getByText(title)).toHaveCount(0);
 });
+
 

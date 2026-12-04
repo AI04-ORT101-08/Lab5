@@ -14,3 +14,8 @@
 - Also noticed: the test "returns every task when no filter is given" passes before the feature exists. It is a regression guard, not an acceptance test, so I kept it but do not count it for US-05.
 - Chromium download for Playwright was very slow locally; E2E verified in CI instead (update this line once CI is green).
 - E2E caught a real collision: the new "Filter by assignee" label made getByLabel("Assignee") ambiguous (strict mode violation). Fixed the locator with `{ exact: true }` instead of loosening the test.
+
+## Entry 3 - Extending the Agent (Lab 5)
+- Added `/test-and-fix` (`.claude/commands/test-and-fix.md`), `code-reviewer` (`.claude/agents/code-reviewer.md`), and Playwright MCP (`.mcp.json`), documented in `docs/automations.md`.
+- Built US-06 (Search tasks by title) test-first on `feat/us-06-search-tasks`, using the `/test-and-fix` workflow (fix source only, never tests) and `code-reviewer` checklist before opening the PR.
+- Safety note: `code-reviewer` is restricted to `Read, Grep, Glob, Bash` (no `Edit`/`Write`), and `/test-and-fix` forbids editing test files or `.env`.
